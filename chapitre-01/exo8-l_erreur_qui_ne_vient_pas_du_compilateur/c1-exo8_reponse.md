@@ -1,0 +1,3 @@
+La déclaration `int calculer();` indique au compilateur que la fonction existe et précise son type de retour. La commande `clang++ -c c1-exo8_main.cpp` compile le fichier source et crée un fichier objet ; elle réussit, car aucune édition de liens n'est effectuée à cette étape.
+
+Sans `-c`, la commande tente aussi de créer un exécutable. L'édition de liens échoue, car aucun fichier ne fournit la définition de `calculer()`. Le message du type « undefined reference to `calculer()` » vient de l'éditeur de liens, pas du compilateur.
