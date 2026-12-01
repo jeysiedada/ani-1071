@@ -1,0 +1,3 @@
+Le programme affiche `Dada JeysieYaoundé` sur une seule ligne : les deux instructions `std::cout` écrivent leur texte à la suite, sans saut de ligne ni espace ajouté entre elles.
+
+L'invite de commande apparaît immédiatement après `Yaoundé`, car le programme ne termine pas sa sortie par un caractère de nouvelle ligne. Le terminal reprend l'affichage du prompt à la position où le programme s'est arrêté. Ce comportement est normal : `std::cout` n'ajoute pas automatiquement de saut de ligne.
