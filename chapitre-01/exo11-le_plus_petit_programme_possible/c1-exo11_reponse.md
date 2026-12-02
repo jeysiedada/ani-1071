@@ -1,0 +1,3 @@
+Le programme proposé est `int main(){}`. Il contient **12 caractères de code**, sans compter le saut de ligne final du fichier.
+
+`int` donne le type de retour requis pour `main`, et l'espace sépare le type du nom de fonction. `main` est le point d'entrée attendu par le système ; les parenthèses forment sa liste de paramètres, et les accolades son corps vide. En C++, atteindre la fin de `main` retourne implicitement `0`. Aucun caractère ne peut être retiré sans rendre le programme invalide ou changer le nom/type/structure requis de la fonction.
