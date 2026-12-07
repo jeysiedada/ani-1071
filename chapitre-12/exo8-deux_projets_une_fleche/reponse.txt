@@ -1,0 +1,9 @@
+Ce qui est passe dans Regles et ce qui est reste dans Ecran :
+Dans Regles (compile en bibliotheque statique), j'ai place toute la logique et l'etat pur du jeu : la structure Partie, les positions, les vitesses, les collisions avec les bords et les briques, ainsi que le calcul du score et des rebonds, le tout exprime uniquement en unites du monde. Dans Ecran (l'application fenetree), il ne reste que la creation de la fenetre, la boucle d'affichage, les appels au moteur graphique NKCanvas et la conversion des coordonnees du monde vers les pixels au moment de dessiner.
+
+Le message exact quand j'ai inclus NKCanvas dans les regles :
+Lorsque j'ai ajoute #include <NKCanvas/NKCanvas.h> dans Regles/src/partie.cpp et lance la construction avec Jenga, le compilateur C++ (clang++) s'est arrete immediatement avec l'erreur fatale suivante :
+fatal error: 'NKCanvas/NKCanvas.h' file not found
+
+Pourquoi une regle verifiee par la machine vaut mieux qu'une convention :
+Une simple convention orale ou ecrite repose sur la vigilance humaine et finit toujours par etre contournee dans l'urgence d'une livraison ou d'un correctif, creant un couplage invisible entre le moteur graphique et la logique du jeu. Au contraire, lorsque la frontiere est inscrite dans la configuration de construction (Regles en bibliotheque statique sans accessibilite aux en-tetes de NKCanvas), le compilateur bloque physiquement toute violation des la compilation, rendant le code deterministe, testable sans fenetre et portable sur n'importe quel moteur.
