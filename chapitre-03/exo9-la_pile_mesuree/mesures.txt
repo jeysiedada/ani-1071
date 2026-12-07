@@ -1,0 +1,6 @@
+sans tableau, essai 1 : 261936
+sans tableau, essai 2 : 261830
+sans tableau, essai 3 : 261881
+avec tableau, essai 1 : 2069
+avec tableau, essai 2 : 2069
+avec tableau, essai 3 : 2069
