@@ -1,0 +1,8 @@
+Ce que j'ai mis dans le .h :
+Dans aire.h, j'ai mis uniquement les declarations des trois fonctions : aireRectangle(double, double), aireDisque(double) et aireTriangle(double, double). Une declaration dit seulement le nom, les parametres et le type de retour, sans le corps. Le fichier est entoure d'une garde d'inclusion (#ifndef AIRE_H, #define AIRE_H, #endif). Les definitions, avec le calcul, sont dans aire.cpp.
+
+Ce qui se passe si j'enleve la garde :
+Sans la garde, si un fichier inclut aire.h deux fois, directement ou par un autre en-tete, le preprocesseur recopie son contenu deux fois. Avec trois simples declarations, cela ne provoque pas d'erreur, car on peut declarer une fonction plusieurs fois. Mais des que l'en-tete contient quelque chose qui ne peut apparaitre qu'une fois (une definition de fonction, une struct, une classe), le compilateur signale une redefinition. La garde evite ce probleme : la deuxieme inclusion devient vide, parce que AIRE_H est deja defini.
+
+Pourquoi main.cpp compile sans voir le corps des fonctions :
+Pour compiler main.cpp, le compilateur a seulement besoin de savoir que les fonctions existent, avec leurs types, pour verifier les appels. La declaration de aire.h lui suffit. Le corps des fonctions est compile a part, dans aire.cpp. C'est l'editeur de liens qui relie ensuite l'appel dans main.cpp au corps dans aire.cpp. Si on compile main.cpp tout seul, la compilation reussit mais l'edition de liens echoue, avec une reference indefinie vers les fonctions.
