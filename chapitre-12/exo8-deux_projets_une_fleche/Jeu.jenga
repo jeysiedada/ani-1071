@@ -1,0 +1,18 @@
+workspace("Jeu")
+
+project("Regles")
+    kind("StaticLib")
+    language("C++")
+    cppdialect("C++17")
+    includedirs({ "Regles/src" })
+    files({ "Regles/src/**.h", "Regles/src/**.cpp" })
+
+project("Ecran")
+    kind("WindowedApp")
+    language("C++")
+    cppdialect("C++17")
+    usekitcanvas()
+    dependson({ "Regles" })
+    links({ "Regles" })
+    includedirs({ "Ecran/src", "Regles/src" })
+    files({ "Ecran/src/**.h", "Ecran/src/**.cpp" })
