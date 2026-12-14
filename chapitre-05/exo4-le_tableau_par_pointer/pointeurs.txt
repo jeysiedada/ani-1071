@@ -1,0 +1,13 @@
+Sortie :
+somme({12, 7, 19, 3, 15}, 5) = 56
+maximum({12, 7, 19, 3, 15}, 5) = 19
+inverser({1, 2, 3, 4, 5}, 5) -> 5, 4, 3, 2, 1
+longueur("bonjour") = 7 | strlen("bonjour") = 7
+longueur("Yaoundé") = 8 | strlen("Yaoundé") = 8
+
+Yaoundé :
+longueur("Yaoundé") rend 8 (tout comme strlen("Yaoundé") qui rend 8).
+Ce n'est pas le nombre de lettres (7 lettres pour Y-a-o-u-n-d-é) parce qu'une chaîne en C/C++ compte le nombre d'octets (ou d'éléments char) avant le caractère nul '\0', et non le nombre de lettres ou de caractères visuels. En encodage UTF-8, le caractère accentué « é » occupe 2 octets (au lieu d'un seul pour les lettres ASCII), ce qui fait 6 octets pour "Yaound" + 2 octets pour "é" = 8 octets au total.
+
+Pourquoi pas const :
+La fonction inverser modifie le tableau sur place en permutant ses éléments (les valeurs pointées sont écrasées par l'échange). Si le paramètre était de type const int*, le compilateur interdirait d'écrire dans les cases mémoire pointées (*gauche = ... et *droite = ...), rendant l'inversion impossible.
