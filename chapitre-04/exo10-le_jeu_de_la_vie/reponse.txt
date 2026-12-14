@@ -1,0 +1,5 @@
+Ma regle de bord : J'ai choisi que toutes les cases situees en dehors de la grille comptent comme des cellules mortes ('.'). Quand voisinsVivants teste un voisin dont x ou y sort des bornes de la grille, il ne compte pas de cellule vivante et ne lit pas hors du tableau.
+
+Ce que fait le planeur en quatre generations : Le planeur part de la forme .#. / ..# / ### et se transforme au fil des etapes intermediaires. A la quatrieme generation (generation 4), il retrouve exactement la meme forme de depart, mais decalee d'une case vers la droite et d'une case vers le bas, donc d'une case en diagonale.
+
+Pourquoi deux grilles et pas une : Toutes les cellules d'une generation doivent evoluer en meme temps selon l'etat actuel de la grille. Si on modifie directement la grille qu'on est en train de lire, les cellules calculees en premier changent l'etat de leurs voisines avant que celles-ci aient ete evaluees, ce qui fausse le comptage des voisins et modifie le comportement du jeu.
