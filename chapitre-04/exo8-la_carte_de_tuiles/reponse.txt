@@ -1,0 +1,5 @@
+Le calcul de mon indice : l'indice de la tuile en colonne x et ligne y vaut y * largeur + x. On saute y lignes entières de "largeur" cases, puis on avance de x cases dans la ligne. Par exemple, pour x = 3 et y = 2 sur une carte de largeur 10, l'indice est 2 * 10 + 3 = 23.
+
+Pourquoi un seul tableau et pas un tableau de tableaux : la mémoire est une suite de cases numérotées, donc une carte tient naturellement dans un seul bloc contigu. Un seul tableau est plus simple à déclarer, à passer à une fonction (un seul pointeur plus les dimensions) et à parcourir, et c'est ainsi que sont rangées les cartes de jeu en deux dimensions.
+
+Ce qui se passe si je confonds largeur et hauteur : l'indice est faux, donc la carte se lit de travers. Les lignes se décalent et les tuiles se retrouvent au mauvais endroit. Avec par exemple x * largeur + y au lieu de y * largeur + x, l'indice peut dépasser la taille du tableau (ici 9 * 10 + 7 = 97 pour 80 cases), et le programme lit ou écrit hors du tableau, sans aucun message d'erreur.
