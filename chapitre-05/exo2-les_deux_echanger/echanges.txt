@@ -1,0 +1,19 @@
+Sortie :
+Initial : x = 1, y = 2
+Apres echanger(&x, &y) : x = 2, y = 1
+Apres echanger(x, y) : x = 1, y = 2
+Avant echangerDouble : d1 = 3.14, d2 = 9.81
+Apres echangerDouble : d1 = 9.81, d2 = 3.14
+Avant echangerChar : c1 = A, c2 = Z
+Apres echangerChar : c1 = Z, c2 = A
+
+À l'appel :
+echanger(&x, &y);
+echanger(x, y);
+
+L'appel echanger(&x, &y); montre explicitement à celui qui lit main que l'on passe les adresses mémoire de x et y (grâce à l'opérateur &), ce qui l'avertit immédiatement que la fonction a accès aux variables originales et risque de les modifier.
+À l'inverse, l'appel echanger(x, y); s'écrit exactement comme un passage par valeur classique : en lisant uniquement main sans regarder la signature de la fonction, rien n'indique visuellement que x et y sont passés par référence et vont être modifiés.
+
+Ce qui change :
+Ce qui change entre les trois versions par références (int, double, char), c'est uniquement le type des paramètres (int&, double&, char&) et le type de la variable temporaire (temp) utilisée pour stocker la valeur intermédiaire lors de l'échange.
+Ce qui reste totalement identique, c'est l'algorithme d'échange en trois étapes (sauvegarde dans temp, écrasement de la première variable par la seconde, puis restauration de temp dans la seconde), le passage par référence avec & et la syntaxe d'appel dans main.
