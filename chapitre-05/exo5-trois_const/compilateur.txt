@@ -1,0 +1,16 @@
+a :
+*a = 5; -> error: assignment of read-only location '*a'
+a = &y; -> acceptée
+
+b :
+*b = 5; -> acceptée
+b = &y; -> error: assignment of read-only variable 'b'
+
+c :
+*c = 5; -> error: assignment of read-only location '*c'
+c = &y; -> error: assignment of read-only variable 'c'
+
+Règle :
+Quand const est placé avant l'étoile (comme dans const int* a), il protège la variable désignée (la valeur pointée *a est en lecture seule), mais le pointeur lui-même peut être modifié pour pointer vers une autre adresse.
+Quand const est placé après l'étoile (comme dans int* const b), il protège le pointeur lui-même (on ne peut pas changer l'adresse stockée dans b), mais la variable désignée reste modifiable à travers le pointeur (*b = 5 est autorisé).
+Quand const est présent avant et après l'étoile (comme dans const int* const c), aussi bien la variable désignée que le pointeur lui-même sont protégés en lecture seule.
