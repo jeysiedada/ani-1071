@@ -1,0 +1,10 @@
+
+Intégrale : sin entre 0 et 3,14159 donne environ 2 ; carré entre 0 et 1 donne environ 0,333.
+
+Dérivée : la dérivée de sin en 0 vaut environ 1.
+
+Zéro : le zéro de x*x - 2 entre 1 et 2 vaut environ 1,414213562373 ; l'écart avec sqrt(2) est environ 0.
+
+Arrêt : la dichotomie s'arrête lorsque la longueur de l'intervalle devient inférieure ou égale à 1e-12, ou après 200 itérations au maximum.
+
+Sans pointeur : il faudrait modifier integrale pour lui transmettre un numéro, ajouter un switch pour choisir la fonction et modifier ce switch à chaque nouvelle fonction.
