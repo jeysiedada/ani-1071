@@ -1,0 +1,16 @@
+deplier :
+Entrees : i = 0, largeur = 40 -> Ecrit : x = 0, y = 0
+Entrees : i = 39, largeur = 40 -> Ecrit : x = 39, y = 0
+Entrees : i = 85, largeur = 40 -> Ecrit : x = 5, y = 2
+
+minMax :
+Entrees : t = {12, 7, 19, 3, 15}, n = 5 -> Ecrit : min = 3, max = 19
+
+diviser :
+Entrees : a = 17, b = 5 -> Ecrit : retour = true (1), quotient = 3, reste = 2
+Entrees : a = 42, b = 6 -> Ecrit : retour = true (1), quotient = 7, reste = 0
+
+Par zéro :
+Valeur rendue : false
+Avant l'appel (a = 10, b = 0) : quotient = -999, reste = -888
+Apres l'appel (a = 10, b = 0) : quotient = -999, reste = -888
