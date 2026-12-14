@@ -1,0 +1,16 @@
+
+Prédictions :
+5 9
+9 9
+9 1
+
+Obtenu :
+5 9
+9 9
+9 1
+
+Écarts :
+Aucun. Les trois prédictions correspondent exactement aux lignes affichées.
+
+p = q :
+Cette instruction fait pointer p vers la même variable que q, c'est-à-dire b. Elle ne modifie directement aucune valeur. Ensuite, *p = 1 modifie b, qui devient 1. La variable a reste égale à 9.
