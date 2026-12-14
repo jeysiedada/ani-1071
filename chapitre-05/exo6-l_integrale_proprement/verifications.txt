@@ -1,0 +1,5 @@
+Intégrale : 1.999998351 (sin entre 0 et 3.14159) ; 0.3328335 (carre entre 0 et 1)
+Dérivée : 1 (dérivée de sin en 0)
+Zéro : 1.414213562 (zéro de x * x - 2 entre 1 et 2)
+Arrêt : je m'arrête après au plus 100 tours, ou dès que l'intervalle est plus petit que 1e-12 ; comme l'intervalle est divisé par 2 à chaque tour, la boucle s'arrête forcément. Écart avec sqrt(2) : environ 2.16e-13.
+Sans pointeur : il faudrait rouvrir integrale pour ajouter un cas au switch (un numéro par fonction, par exemple 3 pour la quatrième fonction) et recompiler ; avec un pointeur, on passe simplement la nouvelle fonction par son nom.
