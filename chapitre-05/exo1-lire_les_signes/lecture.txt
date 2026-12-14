@@ -1,0 +1,15 @@
+Prédictions :
+5 9
+9 9
+9 1
+
+Obtenu :
+5 9
+9 9
+9 1
+
+Écarts :
+aucun
+
+p = q :
+L'instruction p = q; copie l'adresse contenue dans le pointeur q (qui est l'adresse de la variable b) dans le pointeur p. Ainsi, p et q pointent désormais tous les deux vers la même variable b (et p ne pointe plus vers a). En revanche, elle ne modifie aucune valeur en mémoire : les valeurs des variables a (9) et b (9), ainsi que l'adresse stockée dans q, restent totalement intactes.
