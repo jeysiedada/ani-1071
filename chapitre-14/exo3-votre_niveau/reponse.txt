@@ -1,0 +1,5 @@
+Le passage qui demande un saut precis : dans mon niveau, le trou des colonnes 7 a 9 mesure exactement 3 cases, comme s = 3. Il traverse l'avant-dernière et la dernière ligne, donc le verificateur l'affiche "TROU 7 9 OUVERT" et compte "SAUTS PRECIS 1". Le joueur doit sauter ni trop court ni trop long, sinon il tombe hors du niveau.
+
+Ce que le verificateur ne voit pas : il ne regarde que les deux dernieres lignes et la largeur des trous. Il ne sait pas si les pieces "o" sont atteignables, si la plateforme "###" est a la bonne hauteur, si le joueur peut atterrir apres le saut, ni si le niveau est amusant. Un niveau peut etre declare FRANCHISSABLE et rester injouable ou ennuyeux.
+
+Pourquoi un niveau se teste : un niveau dessine en texte est une donnee, et une donnee se teste comme du code. On la donne a un programme qui rend toujours la meme sortie (voir les scenarios A, B et C). Cela permet de detecter une erreur (ligne trop courte comme dans C, trou infranchissable comme dans B) avant de jouer, et de refaire le test automatiquement a chaque modification.
