@@ -1,0 +1,5 @@
+Le test qui dit pas encore : niveau de 5 colonnes et 3 lignes, "#####", "#P.o#", "#####", avec un seul deplacement "1 0". Le joueur passe de la colonne 1 a la colonne 2, qui est vide, et ne ramasse rien. Mon programme doit afficher "2 1 RESTE |" puis "PAS ENCORE GAGNE", car il reste encore une piece.
+
+Le test qui dit gagne : le meme niveau, avec deux deplacements "1 0" et "1 0". Au deuxieme pas, le joueur arrive sur la piece de la colonne 3 et la ramasse. Mon programme doit afficher "2 1 RESTE |", puis "3 1 RESTE AUCUNE", puis "GAGNE AU PAS 2".
+
+Pourquoi le premier compte le plus : on gagne exactement quand la derniere piece est ramassee, donc la victoire se note au premier pas ou il ne reste rien et ne change plus ensuite. Dans le scenario A, la ligne "RESTE AUCUNE" apparait aux pas 2, 3 et 4, mais la victoire est au pas 2. Annoncer la victoire trop tot, alors qu'il reste une piece, est un defaut grave que personne ne signale : le joueur croit avoir fini sans avoir tout ramasse. Annoncer trop tard, ou changer le pas a chaque deplacement, donne un faux resultat.
