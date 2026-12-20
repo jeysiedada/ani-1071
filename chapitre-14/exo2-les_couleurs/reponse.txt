@@ -1,0 +1,5 @@
+Ce qui change entre A et B : seuls les symboles changent. Dans A la ligne 3 s'affiche "cjjvo" et la ligne 2 ".jvvo", dans B elle s'affiche "12237" et ".2337". Le T de la ligne 1 devient "v" en A et "3" en B.
+
+Ce qui ne change jamais : la grille d'entrée est la même, donc la forme, la position des cases vides (le "." reste un "." : ligne 0 "....." dans les deux sorties) et le nombre de cases pleines. Les deux sorties finissent par la même ligne "CASES 10".
+
+Pourquoi la couleur n'est pas une regle : les deux sorties ont exactement la même structure : mêmes cases occupées, même total de 10, même ligne vide en haut. Seule la palette est passée de A à B. Le symbole est choisi par l'écran au moment d'afficher, la grille garde seulement la forme (I, O, T, L). Changer toutes les couleurs ne change donc aucune case de la grille, et aucune règle du jeu ne dépend de la couleur.
