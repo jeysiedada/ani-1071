@@ -1,0 +1,19 @@
+Prévu :
+Au départ, v = {3, 4}.
+Après bougerCopie : v = {3, 4}, car la fonction travaille sur une copie.
+Après bougerRef : v = {4, 4}, car la fonction travaille sur la variable elle-même.
+Après longueurRef : v = {4, 4}, inchangée (la fonction rend seulement la longueur, environ 5.66).
+
+Obtenu :
+Au depart : x = 3, y = 4
+Apres bougerCopie : x = 3, y = 4
+Apres bougerRef : x = 4, y = 4
+Apres longueurRef : x = 4, y = 4 (longueur = 5.65685)
+
+Message :
+Avec la ligne p.x = 0; ajoutée au début de longueurRef (ligne 25), g++ -Wall -Wextra donne :
+copie.cpp:25:9: error: assignment of member 'Vec2::x' in read-only object
+Cette ligne est ensuite mise en commentaire dans copie.cpp pour que le fichier compile.
+
+Pourquoi :
+Par copie (Vec2 p), la fonction reçoit sa propre copie de la variable : elle peut la modifier, mais la variable de main reste intacte, donc la modification est perdue (3 reste 3). Par référence (Vec2& p), la fonction reçoit la variable elle-même : elle peut la modifier et le changement se voit dans main (3 devient 4). Par référence constante (const Vec2& p), la fonction reçoit aussi la variable elle-même, sans copie, mais le compilateur lui interdit de la modifier : p.x = 0 est refusé, comme le montre le message d'erreur. Le const apporte donc deux choses à une fonction qui ne fait que lire : on évite de copier la structure, et on a la garantie, vérifiée par le compilateur, que la fonction ne changera jamais la variable de l'appelant.
