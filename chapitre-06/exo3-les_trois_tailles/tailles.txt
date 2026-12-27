@@ -1,0 +1,17 @@
+Mesures :
+Vec2 : prevue 16, mesuree 16
+Particule : prevue 40, mesuree 40
+A : prevue 5, mesuree 8
+B : prevue 10, mesuree 24
+C : prevue 10, mesuree 16
+Particule2 (vie, etat, position, vitesse) : prevue 41, mesuree 48
+
+Ordres essayes :
+Ordre 1 : vie, etat, position, vitesse -> 48 octets
+Ordre 2 : etat, vie, position, vitesse -> 48 octets
+Ordre 3 : vie, position, vitesse, etat -> 48 octets
+Ordre 4 : position, etat, vitesse, vie -> 48 octets
+Aucun des quatre ordres ne donne une structure plus petite que 48 octets. Les membres font 8 + 1 + 16 + 16 = 41 octets, et comme le plus grand membre est un double (alignement 8), la taille totale doit etre un multiple de 8 : le minimum possible est donc 48, quel que soit l'ordre. Quand le char est en premier ou au milieu, le vide se met entre les membres ; quand il est a la fin, le vide se met apres lui, mais le total reste le meme.
+
+Regle :
+Chaque membre doit commencer a une adresse multiple de sa propre taille (un char n'importe ou, un int sur un multiple de 4, un double sur un multiple de 8), donc le compilateur ajoute des octets vides avant un membre quand il le faut. La structure entiere est ensuite arrondie a un multiple de son plus grand alignement, avec du vide a la fin, pour que la structure suivante dans un tableau commence aussi a une bonne adresse. Cela explique A (1 + 3 vides + 4 = 8), B (1 + 7 vides + 8 + 1 + 7 vides = 24), C (8 + 1 + 1 + 6 vides = 16) et Particule2 (41 arrondi a 48). En mettant les plus gros membres d'abord, on gagne parfois des octets, comme pour C par rapport a B (16 contre 24), mais pas toujours : pour Particule2, aucun ordre ne gagne.
