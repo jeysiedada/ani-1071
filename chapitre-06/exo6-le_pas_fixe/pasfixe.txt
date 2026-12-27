@@ -1,0 +1,11 @@
+Attendu :
+Le pas vaut 1/120 de seconde, soit 120 mises a jour par seconde. En 10 secondes, mettreAJour doit donc etre appelee 10 * 120 = 1200 fois, quelle que soit la duree des attentes.
+
+Attentes courtes :
+Attentes tirees au hasard entre 0 et 1 ms (bien plus courtes qu'un PAS, qui vaut environ 8.33 ms). Duree maximale d'une attente : 0.001000 s. Nombre de tours : 19949. Nombre d'appels a mettreAJour : 1199.
+
+Attentes longues :
+Attentes tirees au hasard entre 2 et 5 PAS. Duree maximale d'une attente : 0.041644 s (soit 5.00 PAS). Nombre de tours : 334. Nombre d'appels a mettreAJour : 1199.
+
+Pourquoi :
+Les appels ne suivent pas les tours parce que la mise a jour ne depend pas du nombre de tours mais du temps reel ecoule : a chaque tour, on ajoute le temps passe dans l'accumulateur, puis on appelle mettreAJour autant de fois que l'accumulateur contient de PAS. Avec des attentes courtes, un tour dure moins d'un PAS, donc il y a beaucoup de tours (19949) et la plupart d'entre eux n'appellent mettreAJour aucune fois ; avec des attentes longues, un tour dure plusieurs PAS, donc il y a peu de tours (334) et chacun appelle mettreAJour plusieurs fois pour rattraper le retard (environ 3 a 4 fois en moyenne). Dans les deux cas le nombre d'appels est le meme, 1199, ce qui prouve que le pas fixe tient sa promesse : le monde avance de la meme quantite en 10 secondes, que l'affichage soit rapide ou lent. L'ecart restant avec mon calcul (1199 au lieu de 1200, soit un appel de moins) vient du fait que l'accumulateur ne convertit en appels que des PAS entiers : a la fin des 10 secondes, il reste dans l'accumulateur un morceau de temps plus petit qu'un PAS, qui n'a pas encore donne d'appel, et le temps de la derniere attente, passe apres la derniere mise a jour, n'est pas encore compte. Le resultat est donc arrondi vers le bas, a un appel pres.
