@@ -1,0 +1,7 @@
+-O0 : total = 500000500000. Les trois durees de la boucle : 0.002434319 s, 0.002327178 s et 0.002110529 s.
+
+-O2 : total = 500000500000. Les trois durees de la boucle : 0.000000878 s, 0.000000721 s et 0.000000669 s.
+
+Un printf : les cinq durees d'un printf seul : 0.000000096 s, 0.000000071 s, 0.000000074 s, 0.000000050 s et 0.000000049 s. Le programme ecrivait dans un fichier (la sortie etait redirigee avec > sortie.txt), pas dans une fenetre de terminal. Les durees ont ete gardees dans un tableau et affichees seulement apres les cinq mesures.
+
+Le plus cher : d'apres mes mesures, la boucle compilee en -O0 coute le plus, environ 2 millisecondes, contre environ 0.07 microseconde pour un printf dans un fichier, soit des dizaines de milliers de fois plus. Avec -O2, la boucle tombe a environ 0.7 microseconde : elle devient du meme ordre que le printf, et meme un peu plus rapide qu'une grosse partie de l'ecart d'avant. Je pense que l'optimisation a remplace la boucle d'un million d'additions par un calcul direct du resultat, car un million d'additions ne peut pas se faire en moins d'une microseconde. Le total reste pourtant le meme, 500000500000, donc le resultat n'a pas change : seul le chemin pour l'obtenir a ete raccourci. Un printf vers un terminal couterait plus cher que vers un fichier, donc l'endroit ou il ecrit change la comparaison.
