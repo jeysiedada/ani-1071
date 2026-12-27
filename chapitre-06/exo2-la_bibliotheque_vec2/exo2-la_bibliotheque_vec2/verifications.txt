@@ -1,0 +1,19 @@
+Les quatre :
+length({3, 4}) vaut 5. Affiche : 5
+dot({1, 0}, {0, 1}) vaut 0. Affiche : 0
+rotate({1, 0}, radians(90)) vaut {0, 1} a un epsilon pres. Affiche : {6.123233995736766e-17, 1}
+reflect({1, -1}, {0, 1}) vaut {1, 1}. Affiche : {1, 1}
+
+Mes essais :
+add({1, 2}, {3, 4}) -> {4, 6}
+sub({5, 5}, {2, 3}) -> {3, 2}
+scale({1, -2}, 3) -> {3, -6}
+normalize({3, 4}) -> {0.6, 0.8}
+normalize({0, 0}) -> {0, 0} (pas de division par zero)
+lerp({0, 0}, {10, 20}, 0.25) -> {2.5, 5}
+perp({2, 5}) -> {-5, 2}
+
+Epsilon :
+rotate({1, 0}, radians(90)).x = 6.1232339957367660e-17
+rotate({1, 0}, radians(90)).y = 1
+J'ai choisi epsilon = 1e-9. Le resultat devrait etre exactement {0, 1}, mais le premier membre n'est pas 0 : il vaut environ 6.12e-17. Cela vient de pi, qui n'est pas exact dans un double (on garde environ 16 a 17 chiffres), donc 90 degres en radians est un tout petit peu faux, et cos de cette valeur ne tombe pas pile sur 0. J'ai pris 1e-9 parce que l'erreur observee (6e-17) est beaucoup plus petite, donc le test passe, alors que 1e-9 est assez petit pour que deux vecteurs vraiment differents ne soient pas confondus. Je n'ai pas pris 0 car la comparaison exacte echouerait a cause de cette erreur d'arrondi. Pour pi, j'ai ecrit 21 chiffres (3.14159265358979323846), mais un double n'en garde qu'environ 17 : les derniers sont arrondis.
