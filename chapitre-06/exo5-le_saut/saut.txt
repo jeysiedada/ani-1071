@@ -1,0 +1,9 @@
+v0 : 7.672027 (calculee par la formule sqrt(2 * g * h) avec h = 3 et g = 9.81)
+
+1/120 : 2.968077 (hauteur maximale mesuree avec le pas 1/120)
+
+1/30 : 2.873487 (hauteur maximale mesuree avec le pas 1/30)
+
+Mon pas : 1/1000 : 2.996164 (hauteur maximale mesuree avec mon pas). J'ai aussi essaye 1/10000, qui donne 2.999616.
+
+L'ecart vient : l'ecart avec 3 m vient de la simulation, pas de la formule. La formule donne exactement la bonne vitesse de depart (v0 = sqrt(2 * g * h) est calculee a l'arrondi pres), mais la simulation avance par petits pas : pendant un pas, elle suppose que la vitesse ne change pas, alors qu'en vrai elle diminue en continu. La preuve est dans mes mesures : plus le pas est petit, plus la hauteur se rapproche de 3. L'ecart avec 3 m vaut 0.1265 avec 1/30, 0.0319 avec 1/120, 0.0038 avec 1/1000 et 0.0004 avec 1/10000. Quand le pas est divise par 4 (de 1/30 a 1/120), l'ecart est divise par environ 4, et quand il est divise par 10 (de 1/1000 a 1/10000), l'ecart est divise par environ 10 : l'ecart est donc proportionnel au pas. Si l'erreur venait de la formule, elle ne changerait pas avec le pas.
