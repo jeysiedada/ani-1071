@@ -1,0 +1,54 @@
+Pas choisi :
+dt = 0.5 s. Avec 10000 pas, cela fait 5000 s simules. La vitesse vaut 1 et le rayon 100, donc un tour dure 2 * pi * 100, soit environ 628.3 s : 10000 pas de 0.5 s font environ 7.96 tours.
+
+Distances :
+(numero du pas, distance a l'origine pour Euler explicite, puis pour Euler semi-implicite)
+500 102.017458 99.853539
+1000 105.605656 100.240500
+1500 106.379377 99.766186
+2000 109.150785 100.139236
+2500 111.997026 100.016618
+3000 112.390258 99.840440
+3500 115.137458 100.244782
+4000 117.888463 99.772378
+4500 118.060035 100.125094
+5000 120.111985 100.033165
+5500 123.287075 99.828053
+6000 123.746680 100.247993
+6500 124.446107 99.779587
+7000 127.658870 100.110403
+7500 129.477930 100.049568
+8000 129.207476 99.816433
+8500 130.831841 100.250117
+9000 134.020121 99.787781
+9500 135.003134 100.095229
+10000 134.620624 100.065755
+
+Pas dix fois plus petit :
+Avec dt = 0.05 s (toujours 10000 pas, soit 500 s simules, moins d'un tour), les deux distances au dernier pas sont : explicite 100.570714, semi-implicite 100.023981.
+
+Dessin :
+(E = Euler explicite, S = Euler semi-implicite, pas de 0.5 s)
+                                        
+            EEEEEEEEEEEEEEEEE           
+         EEEEEEEEEEEEEEEEEEEEEEE        
+       EEEEEEEESSSSSSSSSSSEEEEEEEEE     
+     EEEEEESSSSS         SSSSSEEEEEE    
+    EEEEESSS                 SSSEEEEEE  
+   EEEEESS                     SSEEEEEE 
+  EEEEESS                       SSEEEEE 
+  EEEESS                         SSEEEEE
+  EEEES                           SEEEEE
+ EEEEES                           SEEEEE
+  EEEES                           SEEEEE
+  EEEESS                         SSEEEEE
+  EEEEESS                       SSEEEEE 
+   EEEEESS                     SSEEEEE  
+    EEEEESSS                 SSSEEEEEE  
+     EEEEEESSSSS         SSSSSEEEEEE    
+       EEEEEEEESSSSSSSSSSSEEEEEEEEE     
+          EEEEEEEEEEEEEEEEEEEEEE        
+              EEEEEEEEEEEEE             
+
+Laquelle tient :
+C'est la méthode semi-implicite qui garde son orbite. Aux deux pas, sa distance reste autour de 100 : entre 99.77 et 100.25 avec dt = 0.5 (elle oscille sans dériver) et 100.02 avec dt = 0.05. L'explicite, elle, s'éloigne sans cesse : 102.02 au pas 500, 120.11 au pas 5000 et 134.62 au pas 10000 avec dt = 0.5, soit environ 35 % de trop, et elle gagne encore 0.57 avec dt = 0.05. Son orbite devient une spirale qui s'élargit (le dessin montre le E tout autour du S). Réduire le pas dix fois diminue le défaut de l'explicite mais ne le supprime pas : il continuerait à grandir si on simulait plus longtemps, alors que le semi-implicite reste stable.
