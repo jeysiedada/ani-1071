@@ -1,0 +1,8 @@
+[2026-12-28 22:45:01] [Ani1071] [INFO] Demarrage du calcul des scores pour 4 joueurs
+[2026-12-28 22:45:01] [Ani1071] [INFO] Joueur 1 valide avec 120 points
+[2026-12-28 22:45:01] [Ani1071] [WARN] Score negatif ignore pour le joueur 2 : -5
+[2026-12-28 22:45:01] [Ani1071] [INFO] Joueur 3 valide avec 340 points
+[2026-12-28 22:45:01] [Ani1071] [INFO] Joueur 4 valide avec 210 points
+JOUEURS VALIDES : 3
+SCORE TOTAL : 670
+MOYENNE : 223.33
