@@ -1,0 +1,10 @@
+image 1, alpha en milliemes : 120, pas faits : 0
+image 2, alpha en milliemes : 120, pas faits : 2
+image 3, alpha en milliemes : 120, pas faits : 2
+image 4, alpha en milliemes : 120, pas faits : 2
+image 5, alpha en milliemes : 120, pas faits : 2
+image 6, alpha en milliemes : 120, pas faits : 2
+image 7, alpha en milliemes : 120, pas faits : 2
+image 8, alpha en milliemes : 120, pas faits : 2
+image 9, alpha en milliemes : 120, pas faits : 2
+image 10, alpha en milliemes : 120, pas faits : 30
