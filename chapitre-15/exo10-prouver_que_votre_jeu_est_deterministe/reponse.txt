@@ -1,0 +1,8 @@
+Ce que j'ai enregistre :
+J'ai enregistre uniquement la sequence des entrees du joueur a chaque pas de simulation (les actions de saut ou d'acceleration), ainsi que la graine initiale fixe du generateur pseudo-aleatoire et le pas de temps fixe (dt). Aucun etat intermediaire ni aucune position n'ont ete sauvegardes.
+
+Pourquoi j'enregistre les entrees et pas les etats :
+Enregistrer les etats ne prouve pas que le moteur du jeu est deterministe : rejouer une liste d'etats revient simplement a relire une animation figee sans executer la logique du jeu. En enregistrant uniquement les entrees depuis un meme etat initial, on oblige le code du jeu a recalculer toute la physique et la logique : si chaque pas produit exactement la meme empreinte d'etat, le determinisme est prouve.
+
+Combien de pas entre la cause et le symptome :
+En modifiant la constante de gravite d'une infime decimale (+0.0001f), la premiere difference mathematique apparait des le pas 14 (ecart de 1 millieme d'unite), mais cet ecart reste invisible a l'ecran pendant 398 pas supplementaires avant d'atteindre 1 pixel complet au pas 412.
