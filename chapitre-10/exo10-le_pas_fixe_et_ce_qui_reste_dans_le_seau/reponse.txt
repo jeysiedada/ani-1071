@@ -1,0 +1,8 @@
+Ce que fait la balle apres l'a-coup, avec et sans plafond :
+Sans plafond, pendant la pause d'une seconde au dixieme tour, le seau accumule 1,0 seconde entiere et la boucle physique rattrape d'un seul coup les 120 pas manquants : la balle se teleporte instantanement vers le bas (et peut meme traverser le sol ou fausser son rebond), tout en provoquant une spirale de la mort si la machine rame. Avec le plafond a 0,25 seconde, le programme n'accepte que 0,25 seconde (soit 30 pas maximum au lieu de 120), absorbe l'a-coup sans se figer et la balle reprend aussitot sa chute fluide et normale des l'image suivante.
+
+Ce que j'ai vu en rangeant la position interpolee :
+Lorsque j'ai volontairement ecrase actuelle.y par la position interpolee y_affichee dans l'etat physique du monde, la balle s'est mise a freiner et a perdre de la hauteur au fil du temps : en reinjectant une valeur interpolee (qui est en retard d'une fraction de pas) dans le calcul du tour suivant, on injecte une erreur cumulée a chaque image, ce qui detruit completement le determinisme et fausse la trajectoire de la balle.
+
+Pourquoi alpha ne depasse jamais un :
+alpha est egal au reste dans l'accumulateur divise par la taille d'un pas (accumulateur / pas). Or, la boucle while (accumulateur >= pas) retire un pas complet de l'accumulateur tant que celui-ci est superieur ou egal a un pas. A la sortie de la boucle, le reste dans l'accumulateur est donc toujours strictement compris entre 0 inclus et pas exclu (0 <= accumulateur < pas), ce qui garantit mathematiquement que 0 <= alpha < 1.
