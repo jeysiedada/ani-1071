@@ -1,0 +1,7 @@
+project "Ani1071"
+    kind "ConsoleApp"
+    language "C++"
+    cppdialect "C++17"
+
+    includedirs { "include" }
+    files { "src/*.cpp" }
