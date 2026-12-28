@@ -1,0 +1,8 @@
+Ce que fait chaque version quand je maintiens :
+En mode par evenement, le carre fait un premier petit bond immediat des que j'appuie sur la fleche, reste completement fige pendant environ une demi-seconde, puis avance par saccades regulieres (environ 304 pixels en 3 secondes). En mode par etat, le carre demarre sans aucune pause des l'appui et glisse de maniere parfaitement fluide a vitesse constante tout au long des 3 secondes (360 pixels). En mode par axe, le comportement au maintien d'une seule fleche est identique et fluide (360 pixels), mais si j'enfonce la fleche opposee en meme temps, les deux s'annulent et le carre s'immobilise instantanement.
+
+Ou j'ai deja vu le defaut de la premiere :
+Ce comportement (un premier caractere, une courte pause de ~500 ms, puis une repetition automatique rapide) est la repetition clavier geree par le systeme d'exploitation (autorepeat). On le voit exactement tel quel dans n'importe quel editeur de texte, barre de recherche ou traitement de texte lorsqu'on maintient une lettre ou la touche Retour arriere enfoncee.
+
+Laquelle pour avancer, laquelle pour sauter, et pourquoi :
+Pour sauter (ou tirer un coup unique), il faut utiliser la version par evenement (KeyPressed), car un saut ne doit se declencher qu'une seule fois au moment precis ou le joueur appuie sur la touche, et non a chaque image tant qu'elle reste tenue. Pour avancer (deplacement continu), il faut utiliser la version par etat ou par axe, car la simulation physique a besoin de savoir a chaque pas de temps si la touche est maintenue pour deplacer le personnage sans subir le delai initial du clavier, l'approche par axe etant ideale pour combiner proprement gauche/droite ou une manette.
