@@ -1,0 +1,8 @@
+Les printf que j'ai gardes, et pourquoi :
+J'ai garde les trois appels a std::printf a la fin du programme (ceux qui affichent JOUEURS VALIDES, SCORE TOTAL et MOYENNE). Ils constituent le resultat utile que le programme doit produire pour son utilisateur ou pour un autre outil qui lirait sa sortie standard. A l'inverse, les messages de suivi d'execution et d'anomalie (demarrage, validation de chaque joueur, score negatif ignore) ont ete convertis vers le journal car ils racontent ce que fait le programme pendant son execution.
+
+Ce que le journal ajoute que printf ne donnait pas :
+Le journal apporte automatiquement des metadonnees structurees a chaque ligne sans avoir a les coder manuellement : le nom de l'application (Ani1071), l'horodatage precis de l'evenement, et un niveau de gravite explicite (INFO, WARN, ERROR) permettant de filtrer les messages selon leur importance et de separer les traces de diagnostic des donnees de sortie du programme.
+
+Pourquoi mon Debug ne s'affiche pas :
+Le message logger.Debug ne s'affiche pas parce que le niveau de journalisation par defaut de NkLog est configure sur INFO (ou superieur). Tout message dont la gravite est inferieure au seuil actif (comme DEBUG) est automatiquement filtre et ignore a l'execution afin de ne pas polluer la sortie en fonctionnement normal, tout en restant dans le code pour le debogage.
