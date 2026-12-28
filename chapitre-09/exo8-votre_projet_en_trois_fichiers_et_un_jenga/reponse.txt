@@ -1,0 +1,11 @@
+Ce que j'ai mis dans le .h et pourquoi :
+Dans include/vec2.h, j'ai mis uniquement la garde d'inclusion (#pragma once), la definition de la structure Vec2 et les declarations des trois fonctions publiques (additionner, multiplier, norme_carree) regroupees dans l'espace de noms ani. Je n'y ai mis aucune definition de fonction ni la fonction interne carre afin de ne exposer que l'interface publique et d'eviter des erreurs de definition multiple (multiple definition) lors de l'edition de liens si l'en-tete est inclus dans plusieurs fichiers .cpp.
+
+Le message exact quand j'ai appele l'aide depuis main :
+Lorsqu'on tente d'appeler carre(3.0f) depuis src/main.cpp, c'est le compilateur (clang++, phase de compilation) qui echoue avant meme l'edition de liens avec le message exact :
+error: use of undeclared identifier 'carre'
+(Si l'on ajoutait une declaration locale sans definition, ce serait l'editeur de liens ld qui echouerait avec undefined reference to 'carre').
+
+Les deux lignes du .jenga que j'ai ajoutees, et ce que chacune remplace :
+1. includedirs { "include" } remplace l'option de compilation -Iinclude passee a clang++ pour indiquer au preprocesseur ou chercher l'en-tete <vec2.h>.
+2. files { "src/*.cpp" } (ou files { "src/vec2.cpp", "src/main.cpp" }) remplace la liste explicite des fichiers sources src/vec2.cpp src/main.cpp passes sur la ligne de commande de clang++ pour qu'ils soient tous deux compiles en fichiers objets puis lies ensemble.
