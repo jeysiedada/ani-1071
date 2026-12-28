@@ -1,0 +1,3 @@
+par evenement, 3 secondes : 304 pixels
+par etat, 3 secondes : 360 pixels
+par axe, 3 secondes : 360 pixels
