@@ -1,0 +1,12 @@
+Les trois cas de bord que j'ai ecrits :
+1. Le bord bas (clamp_bord_bas) : je teste clamp(0, 0, 10) ou la valeur est exactement egale a la borne inferieure pour verifier qu'une inegalite stricte (<) ou large (<=) ne fausse pas la limite.
+2. Le bord haut (clamp_bord_haut) : je teste clamp(10, 0, 10) ou la valeur est exactement egale a la borne superieure.
+3. Le cas degenere (clamp_cas_degenere) : je teste clamp(3, 7, 7) et clamp(12, 7, 7) ou le minimum et le maximum sont identiques (intervalle de largeur nulle), forcant la fonction a toujours renvoyer 7.
+
+Ce qui est tombe quand j'ai casse la fonction :
+J'ai casse clamp en remplacant la condition if (valeur > max_val) par if (valeur >= max_val + 1) (ce qui laisse passer 11 au lieu de le borner a 10). En relancant les tests, le cas clamp_sur_maximum (qui appelait clamp(15, 0, 10)) est tombe avec le message exact :
+ECHEC clamp_sur_maximum : attendu 10, obtenu 15
+Tous les autres tests sont restes au vert, prouvant que le test cible precisement le depassement de la borne haute.
+
+Ce qui s'est passe avec ASSERT_EQUAL sur un flottant :
+En testant l'addition flottante 0.1f + 0.2f avec ASSERT_EQUAL(0.3f, res.x), le test a echoue alors que le calcul etait juste : en virgule flottante IEEE 754, 0.1f + 0.2f vaut 0.300000012f et non 0.300000000f, donc l'egalite stricte bit a bit a echoue (attendu 0.3, obtenu 0.30000001). En remplacant ASSERT_EQUAL par ASSERT_NEAR(0.3f, res.x, 1e-5f), l'ecart de 1.2e-8 reste inferieur a la tolerance de 1e-5 et le test passe au vert.
