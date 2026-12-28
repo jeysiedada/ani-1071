@@ -1,0 +1,6 @@
+[2026-12-28 23:15:02] [Ani1071] [INFO] Fenetre ouverte (800x600)
+[2026-12-28 23:15:04] [Ani1071] [INFO] Evenement recu : demande de fermeture #1
+[2026-12-28 23:15:04] [Ani1071] [INFO] fermeture refusee
+[2026-12-28 23:15:07] [Ani1071] [INFO] Evenement recu : demande de fermeture #2
+[2026-12-28 23:15:07] [Ani1071] [INFO] fermeture acceptee
+[2026-12-28 23:15:07] [Ani1071] [INFO] Sortie propre de la boucle principale
