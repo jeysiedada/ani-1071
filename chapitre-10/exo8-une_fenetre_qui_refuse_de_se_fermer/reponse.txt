@@ -1,0 +1,8 @@
+Ce que j'ai vu au premier clic sur la croix :
+Au premier clic sur la croix rouge de la fenetre, la fenetre ne s'est pas fermee et est restee affichee a l'ecran. Dans le journal, j'ai vu apparaitre la reception de l'evenement de fermeture (#1) suivie immediatement du message "fermeture refusee". Il a fallu un second clic sur la croix pour que la fenetre appelle Close() et se ferme reellement.
+
+Comment j'ai du arreter le programme sans Close :
+Apres avoir retire l'appel a window.Close(), j'ai clique cinq fois sur la croix : a chaque clic, le journal affichait bien l'evenement de fermeture, mais la fenetre restait ouverte et le bouton de fermeture de la barre de titre devenait inoperant pour quitter le programme. Pour m'en sortir, j'ai du ouvrir le Gestionnaire des taches de Windows (Ctrl+Maj+Echap), selectionner le processus Ani1071.exe et cliquer sur "Fin de tache" (ou faire Ctrl+C dans le terminal qui l'avait lance).
+
+A quoi sert concretement ce detour :
+Ce detour permet au programme de garder le controle total sur sa fermeture au lieu de subir une interruption brutale du systeme d'exploitation. Concretement, cela sert a afficher une boite de dialogue "Voulez-vous enregistrer vos modifications avant de quitter ?" dans un editeur, a sauvegarder automatiquement la partie en cours dans un jeu, ou a liberer proprement les ressources reseau et memoire avant de detruire la fenetre.
