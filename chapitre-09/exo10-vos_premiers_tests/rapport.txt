@@ -1,0 +1,17 @@
+[RUN ] clamp_valeur_nominale
+[  OK] clamp_valeur_nominale (0 ms)
+[RUN ] clamp_sous_minimum
+[  OK] clamp_sous_minimum (0 ms)
+[RUN ] clamp_sur_maximum
+[  OK] clamp_sur_maximum (0 ms)
+[RUN ] clamp_bord_bas
+[  OK] clamp_bord_bas (0 ms)
+[RUN ] clamp_bord_haut
+[  OK] clamp_bord_haut (0 ms)
+[RUN ] clamp_cas_degenere
+[  OK] clamp_cas_degenere (0 ms)
+[RUN ] vec2_addition_flottante
+[  OK] vec2_addition_flottante (0 ms)
+
+7 tests executes, 7 reussis, 0 echoue.
+VERDICT VERT
