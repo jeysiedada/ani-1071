@@ -1,0 +1,9 @@
+[INFO] Demarrage du calcul des scores pour 4 joueurs
+[DEBUG] Verification interne du tampon memoire avant boucle
+[INFO] Joueur 1 valide avec 120 points
+[WARN] Score negatif ignore pour le joueur 2 : -5
+[INFO] Joueur 3 valide avec 340 points
+[INFO] Joueur 4 valide avec 210 points
+JOUEURS VALIDES : 3
+SCORE TOTAL : 670
+MOYENNE : 223.33
