@@ -1,0 +1,2 @@
+regle : double, insertions : 10000, agrandissements : 14, copies : 16383
+regle : pas10, insertions : 10000, agrandissements : 999, copies : 4995000
