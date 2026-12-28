@@ -1,0 +1,10 @@
+Mes deux mesures :
+Pour 10000 insertions, le doublement (capacité de départ 1) fait 14 agrandissements et 16383 recopies. Le pas de dix (capacité de départ 10) fait 999 agrandissements et 4995000 recopies, soit environ 305 fois plus.
+
+Le calcul qui explique l'ecart :
+À chaque agrandissement, on recopie tous les éléments présents, c'est-à-dire la capacité qui vient d'être remplie.
+Avec le doublement, les capacités remplies sont 1, 2, 4, ..., 8192. La somme vaut 1 + 2 + 4 + ... + 8192 = 2^14 - 1 = 16383. Elle reste inférieure à 2 fois le nombre d'éléments : le coût est proportionnel à n.
+Avec le pas de dix, les capacités remplies sont 10, 20, 30, ..., 9990. La somme vaut 10 x (1 + 2 + ... + 999) = 10 x 999 x 1000 / 2 = 4995000. Le nombre d'agrandissements est proportionnel à n, et chacun recopie en moyenne environ n / 2 éléments : le coût est proportionnel à n au carré.
+
+Ce que la regle des trois m'a evite :
+Sans constructeur de copie ni affectation, C++ copie seulement le pointeur. Deux tableaux partageraient alors la même mémoire : modifier l'un pourrait modifier l'autre, et les deux destructeurs libéreraient le même bloc (double libération, donc un plantage). L'affectation perdrait en plus l'ancien bloc, qui ne serait jamais libéré.
