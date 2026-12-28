@@ -1,0 +1,8 @@
+La taille de case que j'ai choisie :
+Des cases de 10, soit le diamètre d'un disque (rayon 5). Deux disques qui se touchent ont leurs centres à 10 au plus, ils sont donc dans la même case ou dans deux cases voisines. Une case plus petite que 10 pourrait manquer des collisions avec seulement les huit voisines. J'ai essayé 10, 20, 40, 80 et 160 avec 1600 disques : 706, 2871, 11039, 42434 et 154517 tests, et environ 133, 198, 305, 406 et 619 us. La case de 10 est la plus rapide parmi ces essais.
+
+Ce que les deux courbes montrent :
+La méthode naïve fait n(n-1)/2 tests : quand le nombre de disques double, les tests sont multipliés par environ 4 (de 319600 à 1279200 entre 800 et 1600), et la courbe est une parabole. La grille passe de 332 à 706 tests, soit environ 2 fois plus : la courbe est presque une droite. Le temps suit la même forme (naïve : 344 puis 1348 us ; grille : 63 puis 136 us). Cela vaut à densité constante : le monde grandit avec le nombre de disques (1000 x 1000 pour 1000 disques). Dans un monde de taille fixe, chaque case se remplirait et la grille deviendrait elle aussi quadratique, avec une constante bien plus petite. À 100 disques, les deux temps sont proches, car construire la grille a un coût.
+
+Comment j'ai verifie que la grille ne manque rien :
+Pour 100, 200, 400, 800, 1000 et 1600 disques, je trie la liste des paires en collision trouvée par chaque méthode et je compare les deux listes élément par élément, pas seulement leur nombre. Elles sont identiques à chaque taille (153 collisions pour 1000 disques). Le programme s'arrête avec une erreur si elles diffèrent.
