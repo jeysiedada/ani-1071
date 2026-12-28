@@ -1,0 +1,15 @@
+project "Ani1071"
+    kind "ConsoleApp"
+    language "C++"
+    cppdialect "C++17"
+
+    includedirs { "include" }
+    files { "src/*.cpp" }
+
+    -- 1er endroit : declaration des fichiers de tests
+    tests { "tests/test_vec2.cpp" }
+
+-- 2e endroit : declaration de la cible de test executable
+test "test_vec2"
+    files { "tests/test_vec2.cpp", "src/vec2.cpp" }
+    includedirs { "include" }
