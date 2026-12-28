@@ -1,0 +1,7 @@
+project "Ani1071"
+    kind "WindowedApp"
+    language "C++"
+    cppdialect "C++17"
+
+    files { "src/main.cpp" }
+    links { "NKWindow", "NKLogger" }
